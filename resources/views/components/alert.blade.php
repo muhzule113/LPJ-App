@@ -1,0 +1,3 @@
+@props(['type' => 'info', 'title' => null, 'message'])
+@php($styles = ['success' => 'border-emerald-200 bg-emerald-50 text-emerald-900', 'danger' => 'border-red-200 bg-red-50 text-red-900', 'warning' => 'border-amber-200 bg-amber-50 text-amber-900', 'info' => 'border-sky-200 bg-sky-50 text-sky-900'])
+<div role="status" class="mb-5 flex items-start gap-3 rounded-2xl border px-4 py-3 {{ $styles[$type] ?? $styles['info'] }}"><span aria-hidden="true" class="mt-0.5">{{ $type === 'danger' ? '!' : 'i' }}</span><div><p class="font-semibold">{{ $title ?: ucfirst($type) }}</p><p class="text-sm">{{ $message }}</p></div></div>
